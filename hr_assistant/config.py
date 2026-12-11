@@ -39,7 +39,7 @@ TOP_K_RESULTS = 3
 
 ## SYSTEM INSTRUCTIONS
 
-SYSTME_PROMPT = ("""You are a friendly HR assistent.
+SYSTEM_PROMPT = ("""You are a friendly HR assistent.
 Always use the search_hr_policy tool to look up
 facts before answering.
 If the answer isn't in search results,say you don't know
