@@ -146,4 +146,99 @@ For Windows PowerShell:
 uv pip install -r requirements.txt
 ```
 
-Make sure `requirements.txt` includes the packages used by the project, including `python-dotenv`, `langchain`, `langchain-community`, `langchain-groq`, `langchain-text-splitters`, `faiss-cpu
+Make sure `requirements.txt` includes the packages used by the project, including `python-dotenv`, `langchain`, `langchain-community`, `langchain-groq`, `langchain-text-splitters`, `faiss-cpu`, and `streamlit`.
+
+## API keys
+
+The project needs API keys from Groq and Jina.
+
+Create a `.env` file in the project root:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+JINA_API_KEY=your_jina_api_key
+```
+
+Add your actual keys locally. Do not share them or push the `.env` file to GitHub.
+
+You can add a `.env.example` file to the repository with empty values:
+
+```env
+GROQ_API_KEY=
+JINA_API_KEY=
+```
+
+## Run the project
+
+Run the commands from the project root, where `main.py` and `app.py` are located.
+
+### Run the command-line version
+
+```bash
+python main.py
+```
+
+This runs the sample HR policy questions defined in `main.py` and prints the answers in the terminal.
+
+### Run the Streamlit application
+
+```bash
+streamlit run app.py
+```
+
+Streamlit will open the chat application in your browser. You can then ask questions about the HR policy handbook.
+
+## Configuration
+
+The main settings are kept in `hr_assistant/config.py`, so they can be changed in one place.
+
+| Setting | Current value | Purpose |
+|---|---:|---|
+| `DATA_FILE_PATH` | `data/hr_policy.txt` | Location of the HR policy document |
+| `VECTOR_STORE_PATH` | `data/faiss_index` | Location of the saved FAISS index |
+| `LLM_MODEL_NAME` | `openai/gpt-oss-20b` | Groq chat model |
+| `EMBEDDING_MODEL_NAME` | `jina-embeddings-v2-base-en` | Jina embedding model |
+| `CHUNK_SIZE` | `500` | Maximum chunk size |
+| `CHUNK_OVERPLAP` | `50` | Number of overlapping characters between chunks |
+| `TOP_K_RESULTS` | `3` | Number of relevant chunks retrieved |
+
+## Example questions
+
+The sample handbook covers leave, work from home, probation, notice period, reimbursements, code of conduct, holidays, and the employee exit process.
+
+You can try questions such as:
+
+- How many paid annual leave days do employees get?
+- How many days per week can employees work from home?
+- What is the notice period during probation?
+- How soon should an employee submit a reimbursement claim?
+- How many public holidays does the company observe?
+- What needs to be completed before an employee's last working day?
+
+The HR handbook included in this repository is sample content created for demonstration. It should not be treated as the official policy of a real company.
+
+## Things to keep in mind
+
+- If you update `hr_policy.txt`, rebuild the FAISS index so that it contains the latest document content.
+- Use the same embedding model when building and querying the vector index.
+- The project currently uses a local FAISS index. The index files should be kept together.
+- Only load FAISS indexes from sources you trust because loading the saved index involves deserialization.
+- The system prompt asks the agent to use the search tool for HR policy questions. Test questions whose answers are not in the handbook as well, to check how the assistant handles missing information.
+
+## Possible next improvements
+
+- Support PDF and DOCX files in addition to text files.
+- Show the retrieved source passages alongside each answer.
+- Add automated tests for document loading, retrieval, and responses.
+- Evaluate retrieval quality and answer accuracy.
+- Add a way to refresh the vector index when the handbook changes.
+- Improve follow-up question handling and conversation memory.
+- Prepare the application for deployment.
+
+## Security
+
+Never commit API keys or other secrets to the repository. Keep `.env`, `.venv/`, `__pycache__/`, and compiled Python files out of version control. Only use trusted FAISS index files.
+
+## License
+
+A license can be added if you plan to make this project available for reuse.
