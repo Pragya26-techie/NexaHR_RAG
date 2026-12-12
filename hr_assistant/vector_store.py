@@ -34,4 +34,4 @@ def vector_store_exists(path: str = config.VECTOR_STORE_PATH) -> bool:
 # get retriver
 def get_retriever(vector_store,k: int= config.TOP_K_RESULTS):
      """ Turn a vector store into a retriever that returns the top-k matching chunks."""
-     return vector_store.as_retriever(Search_kwargs = {"k":k})
+     return vector_store.as_retriever(search_kwargs = {"k":k})
